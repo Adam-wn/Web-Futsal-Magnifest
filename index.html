@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnifest 2027 | Lomba Futsal</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teks: #4a2a17;   /* cokelat kayu dari huruf logo */
+    --pink: #ffa3b1;
+    --kuning: #ffd966;
+    --tosca: #7fdcc0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(160deg, #ffd3da 0%, #fff0bd 45%, #c8f3e4 100%) fixed;
+    min-height: 100vh;
+    color: var(--teks);
+    font-family: "Nunito Sans", sans-serif;
+    line-height: 1.6;
+    text-align: center;
+  }
+  header, main, footer { max-width: 860px; margin: 0 auto; padding: 24px 20px; }
+  h1, h2 { font-family: "Fredoka", sans-serif; line-height: 1.2; }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
+  .logo {
+    width: min(100%, 480px);
+    filter: drop-shadow(0 10px 14px rgba(74, 42, 23, .25));
+  }
+  header p { font-weight: 700; }
+
+  .jenjang { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .kartu {
+    background: #fffdf6;
+    border-radius: 24px;
+    padding: 28px 24px;
+    border: 3px solid var(--teks);
+    box-shadow: 0 8px 0 var(--teks);
+  }
+  .sd { --aksen: var(--kuning); }
+  .smp { --aksen: var(--pink); }
+  .sma { --aksen: var(--tosca); }
+  .kartu h2 {
+    font-size: 1.8rem;
+    background: var(--aksen);
+    border-radius: 14px;
+    padding: 6px;
+    margin-bottom: 20px;
+  }
+
+  .tombol {
+    display: block;
+    margin-top: 12px;
+    padding: 13px;
+    border: 2px solid var(--teks);
+    border-radius: 999px;
+    color: var(--teks);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  .tombol.utama { background: var(--aksen); }
+  .tombol:hover { background: var(--teks); color: #fffdf6; }
+  .tombol:focus-visible { outline: 3px solid var(--teks); outline-offset: 3px; }
+
+  footer { font-size: .9rem; }
+</style>
+</head>
+<body>
+
+  <header>
+    <img class="logo" src="gambar\Logo Magnifest.png" alt="Logo Magnifest 2027">
+    <h1>Lomba Futsal Magnifest</h1>
+    <p>Pilih jenjang tim kamu, baca guidebook, lalu daftar.</p>
+  </header>
+
+  <main>
+    <div class="jenjang">
+      <section class="kartu sd" data-jenjang="sd">
+        <h2>SD</h2>
+        <a class="tombol utama daftar">Daftar tim SD</a>
+        <a class="tombol guidebook">Buka guidebook</a>
+        <a class="tombol kontak">Contact person</a>
+      </section>
+
+      <section class="kartu smp" data-jenjang="smp">
+        <h2>SMP</h2>
+        <a class="tombol utama daftar">Daftar tim SMP</a>
+        <a class="tombol guidebook">Buka guidebook</a>
+        <a class="tombol kontak">Contact person</a>
+      </section>
+
+      <section class="kartu sma" data-jenjang="sma">
+        <h2>SMA</h2>
+        <a class="tombol utama daftar">Daftar tim SMA</a>
+        <a class="tombol guidebook">Buka guidebook</a>
+        <a class="tombol kontak">Contact person</a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Contact person: +62 859-2112-7283 (WhatsApp)</p>
+    <p>© 2027 Magnifest</p>
+  </footer>
+
+<script>
+  // ===== UBAH LINK DI SINI =====
+  const DATA = {
+    sd: {
+      daftar: "https://forms.gle/vdwcjYR1xVioZher9",
+      guidebook: "guidebook/GUIDEBOOK%20FUTSAL.pdf",
+      kontak: "6285921127283"
+    },
+    smp: {
+      daftar: "https://forms.gle/vdwcjYR1xVioZher9",
+      guidebook: "guidebook/GUIDEBOOK%20FUTSAL.pdf",
+      kontak: "6285921127283"
+    },
+    sma: {
+      daftar: "https://forms.gle/vdwcjYR1xVioZher9",
+      guidebook: "guidebook/GUIDEBOOK%20FUTSAL.pdf",
+      kontak: "6285921127283"
+    }
+  };
+
+  document.querySelectorAll(".kartu").forEach(kartu => {
+    const jenjang = kartu.dataset.jenjang;
+    const info = DATA[jenjang];
+    const pesan = encodeURIComponent(
+      `Halo, saya ingin bertanya tentang lomba futsal Magnifest jenjang ${jenjang.toUpperCase()}.`
+    );
+
+    const link = {
+      daftar: info.daftar,
+      guidebook: info.guidebook,
+      kontak: `https://wa.me/${info.kontak}?text=${pesan}`
+    };
+
+    for (const nama in link) {
+      const tombol = kartu.querySelector("." + nama);
+      tombol.href = link[nama];
+      tombol.target = "_blank";   // buka di tab baru
+      tombol.rel = "noopener";
+    }
+  });
+</script>
+</body>
+</html>
